@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="material_request_list_view" model="ir.ui.view">
+        <field name="name">material.request.list</field>
+        <field name="model">material.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="request_date"/>
+                <field name="approval_date"/>
+                <field name="request_status"
+                       widget="badge"
+                       decoration-success="request_status == 'approved'"
+                       decoration-warning="request_status == 'draft'"
+                       decoration-danger="request_status == 'rejected'"
+                       decoration-info="request_status == 'request'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="material_request_form_view" model="ir.ui.view">
+        <field name="name">material.request.form</field>
+        <field name="model">material.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send_request" type="object" invisible="request_status != 'draft'" class="btn-primary" groups="material_request.group_material_req_user">Send Request</button>
+                    <button name="action_accept_request_manager" type="object" invisible="request_status != 'request' or accepted" class="btn-primary" groups="material_request.group_material_req_manager">Accept</button>
+                    <button name="action_approve_request_head" type="object" invisible="request_status != 'request' or not accepted" class="btn-primary" groups="material_request.group_material_req_head">Approve</button>
+                    <button name="action_reject_request_head" type="object" invisible="request_status != 'request' or not accepted" groups="material_request.group_material_req_head">Reject</button>
+                    <button name="action_reset_request" type="object" invisible="request_status == 'draft' or request_status != 'request' or accepted" groups="material_request.group_material_req_user">Reset</button>
+                    <button name="action_reset_request" type="object" invisible="request_status != 'request' or not accepted" groups="material_request.group_material_req_manager">Reset</button>
+                    <button name="action_reset_request" type="object" invisible="request_status == 'request' and accepted" groups="material_request.group_material_req_head">Reset</button>
+
+                    <field name="request_status" widget="statusbar" statusbar_visible="draft,request,approved"/>
+                </header>
+                <sheet>
+                     <div class="oe_button_box" name="button_box">
+                        <button name="action_view_purchase_orders"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="edit_square"
+                            invisible="purchase_count == '0'">
+                            <field name="purchase_count" widget="statinfo" string="Purchases"/>
+                        </button>
+                        <button
+                            name="action_view_transfers"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="sync_alt"
+                            invisible="transfer_count == '0'">
+                            <field name="transfer_count" widget="statinfo" string="Transfers"/>
+                        </button>
+                    </div>
+                    <h1><field name="name" placeholder="eg. Request for Electronics" readonly="request_status != 'draft'"/></h1>
+                    <br/>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="phone" readonly="request_status != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="request_date" readonly="request_status != 'draft'"/>
+                            <field name="approval_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Material Lines">
+                            <field name="material_line_ids" readonly="request_status != 'draft'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="material_request_action" model="ir.actions.act_window">
+        <field name="name">Material Request</field>
+        <field name="res_model">material.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

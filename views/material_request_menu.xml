@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem id="material_request_root_menu" name="Material Request" action="material_request_action"/>
+
+</odoo>

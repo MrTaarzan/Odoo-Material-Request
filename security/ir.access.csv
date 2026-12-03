@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_material_request_user,Material Request Access User,material.request,material_request.group_material_req_user,crud,"[('employee_id.user_id','in',user.id)]"
+access_material_line_user,Material Line Access User,material.line,material_request.group_material_req_user,crud,
+access_material_request_manager,Material Request Access Manager,material.request,material_request.group_material_req_manager,rud,"[('request_status','!=','draft')]"
+access_material_line_manager,Material Line Access Manager,material.line,material_request.group_material_req_manager,rud,
+access_material_request_head,Material Request Access Head,material.request,material_request.group_material_req_head,rud,"[('accepted','=', True)]"
+access_material_line_head,Material Line Access Head,material.line,material_request.group_material_req_head,rud,
+,,,,,
